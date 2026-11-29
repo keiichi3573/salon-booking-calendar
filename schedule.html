@@ -82,12 +82,25 @@
         </button>
 
         <button
-          id="datePickerBtn"
-          class="scheduleBtn scheduleBtnGhost"
-          type="button"
-        >
-          📅 日付選択
-        </button>
+  id="datePickerBtn"
+  class="scheduleBtn scheduleBtnGhost"
+  type="button"
+>
+  📅 日付選択
+</button>
+
+<input
+  id="scheduleDatePicker"
+  type="date"
+  aria-label="予約表の日付を選択"
+  style="
+    position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
+    pointer-events:none;
+  "
+/>
 
       </div>
 
