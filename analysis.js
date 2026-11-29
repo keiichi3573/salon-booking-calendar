@@ -131,6 +131,9 @@ const elAvgDaySales =
 const elAvgDayCustomers =
   document.getElementById("avgDayCustomers");
 
+const elAvgCustomerPrice =
+  document.getElementById("avgCustomerPrice");
+
 const elFirstHalfSales =
   document.getElementById("firstHalfSales");
 
@@ -522,11 +525,21 @@ if (sameMonth) {
       : "—";
 
   elAvgDayCustomers.textContent =
-    avgDayCustomers
-      ? `${fmtNum1(avgDayCustomers)}名`
-      : "—";
+  avgDayCustomers
+    ? `${fmtNum1(avgDayCustomers)}名`
+    : "—";
 
-  elFirstHalfSales.textContent =
+const avgCustomerPrice =
+  sumCustomers > 0
+    ? sumSales / sumCustomers
+    : 0;
+
+elAvgCustomerPrice.textContent =
+  sumCustomers > 0
+    ? fmtYen(Math.round(avgCustomerPrice))
+    : "—";
+
+elFirstHalfSales.textContent =
     firstHalfSales
       ? fmtYen(firstHalfSales)
       : "—";
