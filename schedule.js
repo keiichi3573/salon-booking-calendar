@@ -3798,26 +3798,170 @@ scheduleDatePicker?.addEventListener(
   "change",
   () => {
 
-    if(!scheduleDatePicker.value){
-      return;
+    /* 日付選択カレンダー */
+
+const datePickerBtn =
+  document.getElementById("datePickerBtn");
+
+const scheduleCalendarModal =
+  document.getElementById("scheduleCalendarModal");
+
+const scheduleCalendarGrid =
+  document.getElementById("scheduleCalendarGrid");
+
+const calendarMonthTitle =
+  document.getElementById("calendarMonthTitle");
+
+const calendarPrevMonthBtn =
+  document.getElementById("calendarPrevMonthBtn");
+
+const calendarNextMonthBtn =
+  document.getElementById("calendarNextMonthBtn");
+
+const calendarCloseBtn =
+  document.getElementById("calendarCloseBtn");
+
+let calendarViewDate = new Date();
+
+function renderScheduleCalendar() {
+
+  const year = calendarViewDate.getFullYear();
+  const month = calendarViewDate.getMonth();
+
+  calendarMonthTitle.textContent =
+    `${year}年${month + 1}月`;
+
+  scheduleCalendarGrid.replaceChildren();
+
+  const weekdays =
+    ["日", "月", "火", "水", "木", "金", "土"];
+
+  weekdays.forEach((label, index) => {
+
+    const cell = document.createElement("div");
+
+    cell.className = "scheduleCalendarWeekday";
+    cell.textContent = label;
+
+    if (index === 0) cell.classList.add("sunday");
+    if (index === 6) cell.classList.add("saturday");
+
+    scheduleCalendarGrid.appendChild(cell);
+
+  });
+
+  const firstDay =
+    new Date(year, month, 1).getDay();
+
+  const lastDay =
+    new Date(year, month + 1, 0).getDate();
+
+  const todayKey = toDateKey(new Date());
+  const selectedKey = toDateKey(viewDate);
+
+  for (let i = 0; i < firstDay; i++) {
+    scheduleCalendarGrid.appendChild(
+      document.createElement("div")
+    );
+  }
+
+  for (let day = 1; day <= lastDay; day++) {
+
+    const date = new Date(year, month, day);
+    const dateKey = toDateKey(date);
+
+    const btn = document.createElement("button");
+
+    btn.type = "button";
+    btn.className = "scheduleCalendarDay";
+    btn.textContent = day;
+    btn.setAttribute("aria-label",
+      `${year}年${month + 1}月${day}日`
+    );
+
+    if (date.getDay() === 0) {
+      btn.classList.add("sunday");
     }
 
-    const [year, month, day] =
-      scheduleDatePicker.value
-        .split("-")
-        .map(Number);
+    if (date.getDay() === 6) {
+      btn.classList.add("saturday");
+    }
 
-    viewDate =
-      new Date(
-        year,
-        month - 1,
-        day
-      );
+    if (dateKey === todayKey) {
+      btn.classList.add("isToday");
+    }
 
-    renderSchedule();
+    if (dateKey === selectedKey) {
+      btn.classList.add("isSelected");
+    }
+
+    btn.addEventListener("click", () => {
+
+      viewDate = new Date(year, month, day);
+
+      scheduleCalendarModal.hidden = true;
+
+      renderSchedule();
+
+    });
+
+    scheduleCalendarGrid.appendChild(btn);
 
   }
-);
+
+}
+
+datePickerBtn?.addEventListener("click", () => {
+
+  calendarViewDate = new Date(
+    viewDate.getFullYear(),
+    viewDate.getMonth(),
+    1
+  );
+
+  renderScheduleCalendar();
+
+  scheduleCalendarModal.hidden = false;
+
+});
+
+calendarPrevMonthBtn?.addEventListener("click", () => {
+
+  calendarViewDate = new Date(
+    calendarViewDate.getFullYear(),
+    calendarViewDate.getMonth() - 1,
+    1
+  );
+
+  renderScheduleCalendar();
+
+});
+
+calendarNextMonthBtn?.addEventListener("click", () => {
+
+  calendarViewDate = new Date(
+    calendarViewDate.getFullYear(),
+    calendarViewDate.getMonth() + 1,
+    1
+  );
+
+  renderScheduleCalendar();
+
+});
+
+calendarCloseBtn?.addEventListener("click", () => {
+
+  scheduleCalendarModal.hidden = true;
+
+});
+
+scheduleCalendarModal?.addEventListener("click", (event) => {
+
+  if (event.target === scheduleCalendarModal) {
+    scheduleCalendarModal.hidden = true;
+  }
+
+});
 
   todayBtn.addEventListener(
     "click",
