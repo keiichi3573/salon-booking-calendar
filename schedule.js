@@ -3764,6 +3764,61 @@ function setupEvents(){
     }
   );
 
+  const datePickerBtn =
+  document.getElementById(
+    "datePickerBtn"
+  );
+
+const scheduleDatePicker =
+  document.getElementById(
+    "scheduleDatePicker"
+  );
+
+datePickerBtn?.addEventListener(
+  "click",
+  () => {
+
+    scheduleDatePicker.value =
+      toDateKey(viewDate);
+
+    if(
+      typeof scheduleDatePicker.showPicker
+        === "function"
+    ){
+      scheduleDatePicker.showPicker();
+    }else{
+      scheduleDatePicker.focus();
+      scheduleDatePicker.click();
+    }
+
+  }
+);
+
+scheduleDatePicker?.addEventListener(
+  "change",
+  () => {
+
+    if(!scheduleDatePicker.value){
+      return;
+    }
+
+    const [year, month, day] =
+      scheduleDatePicker.value
+        .split("-")
+        .map(Number);
+
+    viewDate =
+      new Date(
+        year,
+        month - 1,
+        day
+      );
+
+    renderSchedule();
+
+  }
+);
+
   todayBtn.addEventListener(
     "click",
     () => {
