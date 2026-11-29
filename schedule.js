@@ -3764,40 +3764,6 @@ function setupEvents(){
     }
   );
 
-  const datePickerBtn =
-  document.getElementById(
-    "datePickerBtn"
-  );
-
-const scheduleDatePicker =
-  document.getElementById(
-    "scheduleDatePicker"
-  );
-
-datePickerBtn?.addEventListener(
-  "click",
-  () => {
-
-    scheduleDatePicker.value =
-      toDateKey(viewDate);
-
-    if(
-      typeof scheduleDatePicker.showPicker
-        === "function"
-    ){
-      scheduleDatePicker.showPicker();
-    }else{
-      scheduleDatePicker.focus();
-      scheduleDatePicker.click();
-    }
-
-  }
-);
-
-scheduleDatePicker?.addEventListener(
-  "change",
-  () => {
-
     /* 日付選択カレンダー */
 
 const datePickerBtn =
