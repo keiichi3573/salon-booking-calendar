@@ -89,18 +89,50 @@
   📅 日付選択
 </button>
 
-<input
-  id="scheduleDatePicker"
-  type="date"
-  aria-label="予約表の日付を選択"
-  style="
-    position:absolute;
-    width:1px;
-    height:1px;
-    opacity:0;
-    pointer-events:none;
-  "
-/>
+<div
+  id="scheduleCalendarModal"
+  class="scheduleCalendarModal"
+  hidden
+>
+  <div class="scheduleCalendarPanel">
+
+    <div class="scheduleCalendarHeader">
+
+      <button
+        id="calendarPrevMonthBtn"
+        class="scheduleIconBtn"
+        type="button"
+      >
+        ◀
+      </button>
+
+      <strong id="calendarMonthTitle"></strong>
+
+      <button
+        id="calendarNextMonthBtn"
+        class="scheduleIconBtn"
+        type="button"
+      >
+        ▶
+      </button>
+
+    </div>
+
+    <div
+      id="scheduleCalendarGrid"
+      class="scheduleCalendarGrid"
+    ></div>
+
+    <button
+      id="calendarCloseBtn"
+      class="scheduleBtn scheduleBtnGhost"
+      type="button"
+    >
+      閉じる
+    </button>
+
+  </div>
+</div>
 
       </div>
 
