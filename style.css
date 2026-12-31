@@ -2720,3 +2720,18 @@ body{
   }
 
 }
+/* Peach Pop ログインボタン色調整 */
+
+#authScreen #loginBtn {
+  background: #BD4968 !important;
+  color: #ffffff !important;
+
+  border: none;
+
+  box-shadow:
+    0 6px 16px rgba(189, 73, 104, 0.20);
+}
+
+#authScreen #loginBtn:hover {
+  background: #AC405C !important;
+}
