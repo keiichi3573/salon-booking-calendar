@@ -327,6 +327,416 @@
 
     }
 
+/* =========================================
+   COMFORT BASE - Peach Pop
+   ダッシュボード
+========================================= */
+
+body:has(.homePeach) {
+  background: #fff8f3;
+}
+
+/* ヘッダー */
+
+.homePeachHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+
+  gap: 12px;
+  padding: 16px 24px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #f0ddd5;
+}
+
+.homePeachHeader .homeHeaderLeft {
+  display: none;
+}
+
+.homePeachHeader .homePeachBrand {
+  position: static;
+  transform: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 12px;
+
+  min-width: 0;
+  text-align: left;
+}
+
+.homePeachHeader .homePeachIcon {
+  width: 54px;
+  height: 54px;
+
+  object-fit: contain;
+
+  border-radius: 14px;
+}
+
+.homePeachBrandName {
+  color: #73534c;
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.homePeachBrandSub {
+  font-size: 11px;
+  color: #a88c83;
+
+  margin-top: 3px;
+}
+
+.homePeachHeader .homeLogoutBtn {
+  background: #fff5ef;
+  color: #96716a;
+
+  border: 1px solid #efd7ce;
+  border-radius: 12px;
+
+  padding: 10px 14px;
+}
+
+/* ダッシュボード全体 */
+
+.homePeach {
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+  padding: 26px 20px 40px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.homePeach .homeIntro {
+  text-align: left;
+  margin: 0;
+}
+
+.homePeach .homeTitle {
+  font-size: 25px;
+  color: #73534c;
+
+  margin: 0;
+}
+
+.homePeach .mainSection,
+.homePeach .homePeachOther {
+  margin: 0;
+}
+
+/* 2列レイアウト */
+
+.homePeach .mainGrid,
+.homePeach .subGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+  margin: 0;
+}
+
+/* カード共通 */
+
+.homePeach .mainCard,
+.homePeach .subCard {
+  box-sizing: border-box;
+
+  min-width: 0;
+  min-height: 150px;
+
+  padding: 22px;
+
+  border: 1px solid rgba(115, 83, 76, 0.06);
+  border-radius: 22px;
+
+  color: #73534c;
+  text-decoration: none;
+
+  box-shadow:
+    0 5px 16px rgba(115, 83, 76, 0.06);
+
+  text-align: left;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.homePeach .mainCard:not(.hidden):not([hidden]),
+.homePeach .subCard:not(.hidden):not([hidden]) {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 9px;
+}
+
+.homePeach .mainCard::before,
+.homePeach .mainCard::after,
+.homePeach .subCard::before,
+.homePeach .subCard::after {
+  display: none !important;
+}
+
+.homePeach .mainCard:hover,
+.homePeach .subCard:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(115, 83, 76, 0.12);
+}
+
+/* 機能別カードカラー */
+
+.homePeach .homePeachSchedule {
+  background: #f3b5ac !important;
+}
+
+.homePeach .homePeachCalendar {
+  background: #fce8cd !important;
+}
+
+.homePeach .homePeachCustomers {
+  background: #f9dfe8 !important;
+}
+
+.homePeach .homePeachSales {
+  background: #dcecea !important;
+}
+
+.homePeach .homePeachStaff {
+  background: #e8e1f4 !important;
+}
+
+/* アイコン */
+
+.homePeach .cardIcon,
+.homePeach .subIcon {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  margin: 0;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  border: none;
+  border-radius: 16px;
+
+  font-size: 30px;
+}
+
+/* カード内文字 */
+
+.homePeach .cardTitle,
+.homePeach .subTitle {
+  color: #73534c !important;
+
+  font-size: 20px;
+  font-weight: 800;
+
+  margin: 0;
+}
+
+.homePeach .cardText,
+.homePeach .subText {
+  color: #806b64 !important;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  margin: 3px 0 0;
+}
+
+/* 今日の予約表 */
+
+.homePeach .homePeachSchedule {
+  grid-column: 1 / -1;
+
+  min-height: 190px;
+
+  padding: 26px;
+}
+
+.homePeach .homePeachSchedule:not(.hidden):not([hidden]) {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) 84px;
+
+  grid-template-areas:
+    "title icon"
+    "text icon"
+    "open icon";
+
+  align-items: center;
+}
+
+.homePeach .homePeachSchedule .cardIcon {
+  grid-area: icon;
+
+  width: 84px;
+  height: 84px;
+
+  font-size: 44px;
+  border-radius: 22px;
+}
+
+.homePeach .homePeachSchedule .cardTitle {
+  grid-area: title;
+
+  font-size: 27px;
+}
+
+.homePeach .homePeachSchedule .cardText {
+  grid-area: text;
+}
+
+.homePeachOpen {
+  grid-area: open;
+
+  justify-self: start;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  color: #a66058;
+
+  padding: 9px 16px;
+  margin-top: 5px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ネット予約 */
+
+.homePeach .homePeachReserve {
+  grid-column: 1 / -1;
+
+  min-height: 84px;
+
+  background: #ffffff !important;
+}
+
+.homePeach .homePeachReserve:not(.hidden):not([hidden]) {
+  display: flex;
+
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 16px;
+}
+
+.homePeach .homePeachReserve .subIcon {
+  background: #fbe3dc;
+}
+
+/* スマホ対応 */
+
+@media (max-width: 480px) {
+
+  .homePeachHeader {
+    padding: 12px 14px;
+  }
+
+  .homePeachHeader .homePeachIcon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+
+  .homePeachBrandName {
+    font-size: 15px;
+  }
+
+  .homePeachBrandSub {
+    font-size: 9px;
+  }
+
+  .homePeachHeader .homeLogoutBtn {
+    font-size: 11px;
+    padding: 8px;
+  }
+
+  .homePeach {
+    padding: 20px 14px 30px;
+    gap: 12px;
+  }
+
+  .homePeach .mainGrid,
+  .homePeach .subGrid {
+    gap: 12px;
+  }
+
+  .homePeach .mainCard,
+  .homePeach .subCard {
+    padding: 16px;
+    min-height: 138px;
+    border-radius: 18px;
+  }
+
+  .homePeach .cardTitle,
+  .homePeach .subTitle {
+    font-size: 17px;
+  }
+
+  .homePeach .cardText,
+  .homePeach .subText {
+    font-size: 11px;
+  }
+
+  .homePeach .homePeachSchedule {
+    min-height: 170px;
+  }
+
+  .homePeach .homePeachSchedule:not(.hidden):not([hidden]) {
+    grid-template-columns:
+      minmax(0, 1fr) 64px;
+  }
+
+  .homePeach .homePeachSchedule .cardIcon {
+    width: 64px;
+    height: 64px;
+
+    font-size: 34px;
+  }
+
+  .homePeach .homePeachSchedule .cardTitle {
+    font-size: 23px;
+  }
+
+  .homePeach .homePeachReserve {
+    min-height: 76px;
+  }
+
+}
+    
   </style>
 
 </head>
