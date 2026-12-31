@@ -2735,3 +2735,186 @@ body{
 #authScreen #loginBtn:hover {
   background: #AC405C !important;
 }
+/* =========================================
+   Peach Pop ログイン画面
+   レイアウト仕上げ
+========================================= */
+
+#authScreen {
+  box-sizing: border-box;
+  padding: 24px 18px;
+
+  overflow-y: auto;
+
+  background: linear-gradient(
+    145deg,
+    #fff9f4 0%,
+    #fff0e9 55%,
+    #fbded6 100%
+  );
+}
+
+/* 外側の白いカードを透明にする */
+
+#authScreen .comfortLoginPeachLayout {
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 400px;
+
+  padding: 12px 0;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  overflow: visible;
+}
+
+/* 以前のブラウンの装飾を削除 */
+
+#authScreen .comfortLoginPeachLayout::before,
+#authScreen .comfortLoginPeachLayout::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* アプリアイコン */
+
+#authScreen .comfortLoginLogoWrap {
+  margin: 0 0 14px;
+}
+
+#authScreen .comfortLoginPeachIcon {
+  width: 94px;
+  height: 94px;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 5px 16px rgba(204, 111, 105, 0.16);
+}
+
+/* COMFORT BASE */
+
+#authScreen .comfortLoginEyebrow {
+  font-size: 28px;
+  font-weight: 800;
+
+  letter-spacing: 0.025em;
+  color: #73534c;
+
+  line-height: 1.3;
+  margin: 0;
+
+  text-align: center;
+}
+
+/* 店舗名 */
+
+#authScreen .comfortLoginSub {
+  font-size: 13px;
+  color: #96786f;
+
+  margin: 8px 0 0;
+
+  text-align: center;
+}
+
+/* ログインフォームだけ白いカードにする */
+
+#authScreen .comfortLoginForm {
+  box-sizing: border-box;
+  width: 100%;
+
+  background: #ffffff;
+
+  padding: 28px 26px;
+  margin-top: 24px;
+
+  border: 1px solid #f1dcd5;
+  border-radius: 24px;
+
+  box-shadow:
+    0 10px 32px rgba(170, 100, 90, 0.10);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+/* ログイン見出し */
+
+#authScreen .comfortLoginTitle {
+  font-size: 21px;
+  font-weight: 700;
+
+  color: #73534c;
+
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+/* 入力欄 */
+
+#authScreen .comfortLoginLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: #73534c;
+}
+
+#authScreen .comfortLoginInput {
+  background: #fff7f2 !important;
+
+  border: 1px solid #ead5cc !important;
+  border-radius: 12px;
+
+  height: 50px;
+
+  font-size: 16px;
+  color: #73534c;
+}
+
+#authScreen .comfortLoginInputIcon {
+  font-size: 15px;
+}
+
+/* 入力欄を選択した時 */
+
+#authScreen .comfortLoginInput:focus {
+  border-color: #d98d9b !important;
+
+  outline: 2px solid #f7d4db;
+  outline-offset: 1px;
+}
+
+/* メッセージが空の時は余白を作らない */
+
+#authScreen .comfortLoginHint:empty {
+  display: none;
+}
+
+/* スマホ対応 */
+
+@media (max-width: 480px) {
+
+  #authScreen .comfortLoginPeachIcon {
+    width: 80px;
+    height: 80px;
+
+    border-radius: 20px;
+  }
+
+  #authScreen .comfortLoginEyebrow {
+    font-size: 24px;
+  }
+
+  #authScreen .comfortLoginForm {
+    padding: 24px 20px;
+    margin-top: 20px;
+
+    border-radius: 22px;
+  }
+
+}
