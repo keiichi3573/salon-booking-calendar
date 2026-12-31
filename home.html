@@ -736,6 +736,297 @@ body:has(.homePeach) {
   }
 
 }
+
+/* =========================================
+   Peach Pop ダッシュボード
+   ボタン・文字の仕上げ
+========================================= */
+
+/* ダッシュボードタイトル */
+
+.homePeach .homeTitle {
+  text-align: center;
+
+  font-size: 25px;
+  font-weight: 600;
+
+  letter-spacing: 0.12em;
+
+  margin-bottom: 8px;
+}
+
+/* タイトル文字を少し細くする */
+
+.homePeach .cardTitle,
+.homePeach .subTitle {
+  font-weight: 600 !important;
+
+  font-size: 20px;
+}
+
+.homePeach .homePeachSchedule .cardTitle {
+  font-weight: 600 !important;
+  font-size: 27px;
+}
+
+/* ヘッダー */
+
+.homePeachHeader .homePeachIcon {
+  width: 62px;
+  height: 62px;
+}
+
+.homePeachBrandName {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+/* カード別の縁取りカラー */
+
+.homePeach .homePeachSchedule {
+  --peachEdge: #d58e85;
+}
+
+.homePeach .homePeachCalendar {
+  --peachEdge: #dec49a;
+}
+
+.homePeach .homePeachCustomers {
+  --peachEdge: #e1b7c8;
+}
+
+.homePeach .homePeachSales {
+  --peachEdge: #aacbc7;
+}
+
+.homePeach .homePeachStaff {
+  --peachEdge: #c5b7dd;
+}
+
+.homePeach .homePeachReserve {
+  --peachEdge: #e2cbc1;
+}
+
+/* ボタンらしい立体感 */
+
+.homePeach .mainCard,
+.homePeach .subCard {
+  position: relative;
+
+  cursor: pointer;
+
+  border: 1px solid var(--peachEdge);
+
+  box-shadow:
+    0 4px 0 var(--peachEdge),
+    0 7px 14px rgba(115, 83, 76, 0.08);
+
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.homePeach .mainCard:hover,
+.homePeach .subCard:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 0 var(--peachEdge),
+    0 10px 18px rgba(115, 83, 76, 0.10);
+}
+
+.homePeach .mainCard:active,
+.homePeach .subCard:active {
+  transform: translateY(3px);
+
+  box-shadow:
+    0 1px 0 var(--peachEdge);
+}
+
+/* キーボード操作時 */
+
+.homePeach .mainCard:focus-visible,
+.homePeach .subCard:focus-visible {
+  outline: 3px solid #bd4968;
+  outline-offset: 4px;
+}
+
+/* 通常ボタンの高さ */
+
+.homePeach .mainCard:not(.homePeachSchedule),
+.homePeach .subCard:not(.homePeachReserve) {
+  min-height: 126px;
+
+  padding: 20px 42px 20px 20px;
+}
+
+/* カレンダーと顧客管理 */
+
+.homePeach .homePeachCalendar:not(.hidden):not([hidden]),
+.homePeach .homePeachCustomers:not(.hidden):not([hidden]) {
+  display: grid;
+
+  grid-template-columns:
+    66px minmax(0, 1fr);
+
+  grid-template-areas:
+    "icon title"
+    "icon text";
+
+  align-content: center;
+
+  column-gap: 15px;
+  row-gap: 4px;
+}
+
+.homePeach .homePeachCalendar .cardIcon,
+.homePeach .homePeachCustomers .cardIcon {
+  grid-area: icon;
+  align-self: center;
+}
+
+.homePeach .homePeachCalendar .cardTitle,
+.homePeach .homePeachCustomers .cardTitle {
+  grid-area: title;
+  align-self: end;
+}
+
+.homePeach .homePeachCalendar .cardText,
+.homePeach .homePeachCustomers .cardText {
+  grid-area: text;
+  align-self: start;
+}
+
+/* 売上分析とスタッフ管理 */
+
+.homePeach .homePeachSales:not(.hidden):not([hidden]),
+.homePeach .homePeachStaff:not(.hidden):not([hidden]) {
+  display: flex;
+
+  flex-direction: row;
+
+  justify-content: flex-start;
+  align-items: center;
+
+  gap: 15px;
+}
+
+/* アイコンを大きくする */
+
+.homePeach .cardIcon,
+.homePeach .subIcon {
+  width: 64px;
+  height: 64px;
+
+  flex-shrink: 0;
+
+  font-size: 34px;
+}
+
+/* 右側の矢印 */
+
+.homePeach .mainCard:not(.homePeachSchedule)::after,
+.homePeach .subCard::after {
+  content: "›" !important;
+  display: block !important;
+
+  position: absolute;
+
+  inset: auto;
+  right: 14px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: auto;
+  height: auto;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  color: #9b7b73;
+
+  font-size: 28px;
+  font-weight: 400;
+
+  pointer-events: none;
+}
+
+.homePeach .homePeachReserve {
+  padding-right: 42px;
+}
+
+/* スマホ対応 */
+
+@media (max-width: 480px) {
+
+  .homePeach .homeTitle {
+    font-size: 22px;
+  }
+
+  .homePeachHeader .homePeachIcon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .homePeachBrandName {
+    font-size: 16px;
+  }
+
+  .homePeach .mainCard:not(.homePeachSchedule),
+  .homePeach .subCard:not(.homePeachReserve) {
+    min-height: 142px;
+    padding: 16px;
+  }
+
+  .homePeach .homePeachCalendar:not(.hidden):not([hidden]),
+  .homePeach .homePeachCustomers:not(.hidden):not([hidden]),
+  .homePeach .homePeachSales:not(.hidden):not([hidden]),
+  .homePeach .homePeachStaff:not(.hidden):not([hidden]) {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 8px;
+  }
+
+  .homePeach .homePeachCalendar .cardIcon,
+  .homePeach .homePeachCustomers .cardIcon,
+  .homePeach .homePeachCalendar .cardTitle,
+  .homePeach .homePeachCustomers .cardTitle {
+    align-self: flex-start;
+  }
+
+  .homePeach .cardIcon,
+  .homePeach .subIcon {
+    width: 48px;
+    height: 48px;
+
+    font-size: 28px;
+  }
+
+  .homePeach .cardTitle,
+  .homePeach .subTitle {
+    font-size: 17px;
+  }
+
+  .homePeach .homePeachSchedule .cardTitle {
+    font-size: 23px;
+  }
+
+  .homePeach .mainCard:not(.homePeachSchedule)::after,
+  .homePeach .subCard:not(.homePeachReserve)::after {
+    top: 16px;
+    right: 12px;
+
+    transform: none;
+  }
+
+}
     
   </style>
 
@@ -793,8 +1084,8 @@ body:has(.homePeach) {
   <section class="homeIntro">
 
     <h1 class="homeTitle">
-      ダッシュボード
-    </h1>
+  DASHBOARD
+</h1>
 
   </section>
 
